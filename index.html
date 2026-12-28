@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="柠檬集团开源软件矩阵，探索工具、查看详情并获取最新版本。">
+  <title>柠檬集团 // LEMON GROUP — 软件矩阵</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="cyber-background" aria-hidden="true">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="skyline skyline-left"></div>
+    <div class="skyline skyline-right"></div>
+    <div class="grid-plane"></div>
+    <div class="scanline"></div>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="matrix-interface" id="matrix-interface" aria-hidden="true">
+    <div class="matrix-title"><span>LEMON PROTOCOL</span><strong>系统已唤醒</strong></div>
+    <div class="matrix-instruction">ESC 退出 // SPACE × 5</div>
+    <button class="matrix-exit" id="matrix-exit" type="button" aria-label="退出代码雨">退出 [ESC]</button>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="柠檬集团首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M12.5 29.5C12.5 18.8 20.6 10.5 34.8 9.2c3.5-.3 5.7 2.2 5.3 5.6C38.5 28.4 30.3 37 19.7 37H12.5v-7.5Z" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M12.5 37c6.4-9.4 12.5-14.7 22-21M9 15V7h8M39 33v8h-8" stroke="currentColor" stroke-width="2.4"/>
+        <path d="m20 27 5 4 9-12" stroke="currentColor" stroke-width="2.4"/>
+      </svg>
+      <span class="brand-type"><strong>柠檬集团</strong><small>LEMON GROUP</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#projects">软件矩阵</a>
+      <a href="#downloads">下载中心</a>
+      <a id="github-nav-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
+    </nav>
+    <div class="chairman"><span class="status-dot"></span>董事长：刘宸至</div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>01</span> OPEN SOURCE DIVISION <i></i> EST. 2026</div>
+        <h1 id="hero-title">把灵感<br><span>编译成现实。</span></h1>
+        <p class="hero-description">从一行代码，到一件称手的工具。<br>探索柠檬集团构建的开放软件，让每一次点击都更有效率。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects"><span>探索软件</span><b>↘</b></a>
+          <a class="button button-ghost" href="#downloads">获取最新版 <span>↓</span></a>
+        </div>
+        <button class="egg-hint" id="egg-hint" type="button" aria-label="代码雨彩蛋提示">
+          <span class="keycap">SPACE</span><span>× 5</span><i></i>唤醒隐藏协议
+        </button>
+      </div>
+
+      <div class="hero-visual" aria-label="柠檬集团系统状态示意图">
+        <div class="visual-frame">
+          <div class="frame-top"><span>LMN_OS / SYSTEM ONLINE</span><span class="frame-dots">● ● ●</span></div>
+          <div class="core-stage">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="coordinate coordinate-x">X.024</div>
+            <div class="coordinate coordinate-y">Y.097</div>
+            <svg class="lemon-core" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lemon-gradient" x1="48" y1="40" x2="196" y2="205" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#efffba"/>
+                  <stop offset=".42" stop-color="#c8ff31"/>
+                  <stop offset="1" stop-color="#6eaa00"/>
+                </linearGradient>
+                <filter id="lemon-glow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="7" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path d="M60 148C53 93 95 45 176 40c13-.8 21 10 19 23-8 76-52 120-119 125l-24-1 8-39Z" fill="url(#lemon-gradient)" filter="url(#lemon-glow)"/>
+              <path d="M57 186c37-58 71-91 121-124" stroke="#11170b" stroke-width="6" stroke-linecap="round"/>
+              <path d="m93 137 24 18 45-59" stroke="#11170b" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M147 42c-3-19 10-28 32-28-1 19-11 28-32 28Z" fill="#5de4ff"/>
+              <path d="M48 91V48h42M192 151v43h-43" stroke="#c8ff31" stroke-width="2"/>
+            </svg>
+            <div class="core-label"><small>CREATIVE ENGINE</small><strong>柠檬 / 未来</strong></div>
+          </div>
+          <div class="terminal-strip">
+            <div><span>01</span><code>idea --compile</code><b>READY</b></div>
+            <div><span>02</span><code>future --build</code><b>RUNNING</b></div>
+            <div><span>03</span><code>limits --remove</code><b>DONE</b></div>
+          </div>
+        </div>
+        <div class="visual-caption"><span>DESIGNED TO BE DIFFERENT</span><span>© LMN LAB</span></div>
+      </div>
+
+      <div class="hero-stats" aria-label="项目统计">
+        <div><strong id="repo-count">00</strong><span>开源项目 / REPOSITORIES</span></div>
+        <div><strong id="release-count">00</strong><span>可用版本 / RELEASES</span></div>
+        <div><strong id="asset-count">00</strong><span>下载文件 / PACKAGES</span></div>
+        <div class="live-stat"><strong>LIVE</strong><span><i class="status-dot"></i> GITHUB SYNC</span></div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>OPEN SOURCE</span><i>✦</i><span>BUILT WITH CURIOSITY</span><i>✦</i><span>LEMON GROUP</span><i>✦</i><span>MAKE IT USEFUL</span><i>✦</i>
+        <span>OPEN SOURCE</span><i>✦</i><span>BUILT WITH CURIOSITY</span><i>✦</i><span>LEMON GROUP</span><i>✦</i><span>MAKE IT USEFUL</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="projects-section section-shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span>02</span> SOFTWARE MATRIX</div>
+          <h2 id="projects-title">精选软件<span>，即开即用。</span></h2>
+        </div>
+        <p>每一款工具，都从一个真实需求出发。<br>点击项目，查看功能与技术详情。</p>
+      </div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <div class="section-end"><span>END OF INDEX</span><i></i><b id="project-index-count">00 PROJECTS</b></div>
+    </section>
+
+    <section class="downloads-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-shell">
+        <div class="section-heading download-heading">
+          <div>
+            <div class="eyebrow"><span>03</span> LATEST RELEASES</div>
+            <h2 id="downloads-title">最新版本<span>，直达未来。</span></h2>
+          </div>
+          <div class="proxy-status"><span class="status-dot"></span><div><strong>PROXY ACCELERATION</strong><small>代理下载已配置</small></div></div>
+        </div>
+        <div class="download-table-head" aria-hidden="true"><span>软件 / SOFTWARE</span><span>版本 / VERSION</span><span>安装包 / PACKAGE</span><span>操作 / ACTION</span></div>
+        <div class="download-list" id="download-list" aria-live="polite"></div>
+        <p class="download-note"><span>INFO</span> 下载链接优先通过第三方代理加速。如遇网络问题，可使用「GitHub 直连」；文件完整性以项目 Release 页面为准。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <div class="footer-brand"><strong>LEMON<span>®</span></strong><p>保持好奇，持续创造。<br>STAY CURIOUS. KEEP BUILDING.</p></div>
+    <div class="footer-links"><a href="#projects">软件矩阵</a><a href="#downloads">下载中心</a><a href="#top">返回顶部 ↑</a></div>
+    <div class="footer-meta"><span>© <b id="current-year">2026</b> 柠檬集团</span><span>董事长：刘宸至</span><small>MADE FOR THE NEXT GENERATION.</small></div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-topbar"><span id="dialog-index">PROJECT / 001</span><button id="dialog-close" type="button" aria-label="关闭项目详情">关闭 ×</button></div>
+      <div class="dialog-header">
+        <div class="project-icon dialog-icon" id="dialog-icon"></div>
+        <div><div class="dialog-tags" id="dialog-tags"></div><h2 id="dialog-title"></h2><p id="dialog-subtitle"></p></div>
+        <span class="dialog-version" id="dialog-version"></span>
+      </div>
+      <div class="dialog-body">
+        <section class="dialog-description"><h3>项目介绍 / OVERVIEW</h3><p id="dialog-description"></p><div class="feature-list" id="dialog-features"></div></section>
+        <aside class="dialog-meta" id="dialog-meta"></aside>
+      </div>
+      <section class="readme-section" id="readme-section"><h3>详细说明 / README</h3><div class="readme-content" id="readme-content"></div></section>
+      <div class="dialog-actions"><a class="button button-primary" id="dialog-release" href="#" target="_blank" rel="noopener noreferrer">获取最新版 <b>↗</b></a><a class="button button-ghost" id="dialog-repository" href="#" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span>↗</span></a></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="space-progress" id="space-progress" aria-hidden="true"><span>SPACE</span><b>0 / 5</b><i></i></div>
+</body>
+</html>
