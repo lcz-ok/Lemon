@@ -165,6 +165,18 @@
     return proxy ? `${proxy}${safe}` : safe;
   }
 
+  function platformInfo(name = "") {
+    const file = String(name).toLowerCase();
+    if (file.endsWith(".apk")) return { label: "Android", kind: "android" };
+    if (file.includes("apple-silicon") || file.includes("arm64") || file.includes("aarch64")) return { label: "macOS · Apple 芯片", kind: "macos" };
+    if (file.includes("macos-intel") || file.includes("macos-x64") || file.includes("x86_64-apple")) return { label: "macOS · Intel", kind: "macos" };
+    if (file.endsWith(".dmg") || file.includes("macos") || file.includes("darwin")) return { label: "macOS", kind: "macos" };
+    if (file.endsWith(".exe") || file.endsWith(".msi") || file.includes("windows") || /(^|[-_.])win(32|64)?([-_.]|$)/.test(file)) return { label: "Windows", kind: "windows" };
+    if (file.endsWith(".appimage") || file.endsWith(".deb") || file.endsWith(".rpm") || file.includes("linux")) return { label: "Linux", kind: "linux" };
+    if (file.endsWith(".zip") || file.endsWith(".tar.gz") || file.endsWith(".tgz") || file.endsWith(".7z")) return { label: "压缩包 · 源码 / 通用", kind: "archive" };
+    return { label: "其他文件", kind: "other" };
+  }
+
   function renderDownloads() {
     const entries = state.projects.flatMap((project) => (project.assets || []).map((asset) => ({ project, asset })));
     const list = $("#download-list");
@@ -175,10 +187,11 @@
     list.innerHTML = entries.map(({ project, asset }, index) => {
       const direct = safeExternalUrl(asset.url);
       const proxy = proxyDownloadUrl(asset.url);
+      const platform = platformInfo(asset.name);
       return `<div class="download-row">
         <div class="download-project"><div class="project-icon">${iconMarkup(project)}</div><div><strong>${escapeHTML(project.name)}</strong><small>LMN / ${String(index + 1).padStart(3, "0")}</small></div></div>
         <div class="download-version">${escapeHTML(project.version)}</div>
-        <div class="download-package"><strong title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</strong><small>${formatBytes(asset.size)} / LATEST RELEASE</small></div>
+        <div class="download-package"><span class="platform-chip" data-kind="${platform.kind}">${escapeHTML(platform.label)}</span><strong title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</strong><small>${formatBytes(asset.size)} / LATEST RELEASE</small></div>
         <div class="download-actions">
           <a class="download-button proxy" href="${escapeHTML(proxy)}" target="_blank" rel="noopener noreferrer">代理下载 ↓</a>
           <a class="download-button direct" href="${escapeHTML(direct)}" target="_blank" rel="noopener noreferrer">GitHub 直连 ↗</a>
@@ -188,12 +201,15 @@
   }
 
   function projectFacts(project) {
-    return [
+    const facts = [
       ["主要语言 / LANGUAGE", project.language || "—"],
       ["最近更新 / UPDATED", formatDate(project.updatedAt)],
       ["开源协议 / LICENSE", project.license || "详见仓库"],
       ["STARS / FORKS", `${formatNumber(project.stars)} / ${formatNumber(project.forks)}`]
     ];
+    const platforms = [...new Set((project.assets || []).map((asset) => platformInfo(asset.name).label))];
+    if (platforms.length) facts.unshift(["支持平台 / PLATFORMS", platforms.join(" · ")]);
+    return facts;
   }
 
   async function loadReadme(project) {

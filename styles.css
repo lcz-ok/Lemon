@@ -189,9 +189,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
 .download-project strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px var(--display); }
 .download-project small { color: #637066; font: 8px var(--mono); }
 .download-version { color: var(--lime); font: 12px var(--mono); }
-.download-package { min-width: 0; }
-.download-package strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b2bdb3; font: 10px var(--mono); font-weight: 400; }
+.download-package { min-width: 0; display: grid; gap: 5px; justify-items: start; align-content: center; }
+.download-package strong { max-width: 100%; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b2bdb3; font: 10px var(--mono); font-weight: 400; }
 .download-package small { color: #5d6a60; font: 8px var(--mono); }
+.platform-chip { padding: 2px 6px; color: var(--lime); border: 1px solid rgba(200,255,49,.3); background: rgba(200,255,49,.05); font: 8px var(--mono); letter-spacing: .06em; white-space: nowrap; }
+.platform-chip[data-kind="windows"] { color: var(--cyan); border-color: rgba(93,228,255,.34); background: rgba(93,228,255,.06); }
+.platform-chip[data-kind="macos"] { color: #e6efe4; border-color: rgba(230,239,228,.32); background: rgba(230,239,228,.06); }
+.platform-chip[data-kind="linux"] { color: #ffd76a; border-color: rgba(255,215,106,.34); background: rgba(255,215,106,.06); }
+.platform-chip[data-kind="archive"], .platform-chip[data-kind="other"] { color: #9aa69c; border-color: rgba(154,166,156,.3); background: rgba(154,166,156,.05); }
 .download-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .download-button { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); font-size: 10px; white-space: nowrap; transition: background .2s, color .2s; }
 .download-button.proxy { color: #10150a; background: var(--lime); border-color: var(--lime); }
@@ -265,8 +270,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-
   .orbit-two { width: 230px; height: 230px; }
   .project-grid { grid-template-columns: repeat(2, 1fr); }
   .download-table-head { display: none; }
-  .download-row { grid-template-columns: 1.2fr .4fr 1fr; }
-  .download-package { display: none; }
+  .download-row { grid-template-columns: 1fr auto; gap: 12px 16px; }
+  .download-package { grid-column: 1 / -1; }
+  .download-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .site-footer { grid-template-columns: 1fr 1fr; }
   .footer-links { display: none; }
 }
