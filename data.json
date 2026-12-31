@@ -1,0 +1,270 @@
+[
+  {
+    "name": "minimind-pro",
+    "fullName": "lcz-ok/minimind-pro",
+    "language": "JavaScript",
+    "topics": [
+      "android",
+      "capacitor",
+      "gui",
+      "llm",
+      "minimind",
+      "pwa",
+      "pytorch",
+      "training"
+    ],
+    "description": "MiniMind Pro — 全图形化的大模型训练工作台，电脑 + 手机，JSON/TXT 数据一键训练",
+    "stars": 0,
+    "forks": 0,
+    "license": "MIT",
+    "updatedAt": "2026-12-16T05:38:26Z",
+    "url": "https://github.com/lcz-ok/minimind-pro",
+    "defaultBranch": "main",
+    "version": "v12.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/minimind-pro/releases/tag/v12.0.0",
+    "assets": [
+      {
+        "name": "MiniMindPro-v12.0.0-android.apk",
+        "size": 4431984,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-android.apk"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-linux-x64.deb",
+        "size": 17353930,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-linux-x64.deb"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-linux-x64.tar.gz",
+        "size": 22869608,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-linux-x64.tar.gz"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-macos-apple-silicon.dmg",
+        "size": 14838186,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-macos-apple-silicon.dmg"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-macos-apple-silicon.zip",
+        "size": 14114376,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-macos-apple-silicon.zip"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-macos-intel.dmg",
+        "size": 15482240,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-macos-intel.dmg"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-macos-intel.zip",
+        "size": 14699347,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-macos-intel.zip"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-windows-x64-setup.exe",
+        "size": 11408256,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-windows-x64-setup.exe"
+      },
+      {
+        "name": "MiniMindPro-v12.0.0-windows-x64.zip",
+        "size": 14170356,
+        "url": "https://github.com/lcz-ok/minimind-pro/releases/download/v12.0.0/MiniMindPro-v12.0.0-windows-x64.zip"
+      }
+    ]
+  },
+  {
+    "name": "polyforge-studio",
+    "fullName": "lcz-ok/polyforge-studio",
+    "language": "JavaScript",
+    "topics": [],
+    "description": "AI-assisted, multilingual build studio with a read-only reverse lab and an Android companion app",
+    "stars": 1,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-12-16T05:11:50Z",
+    "url": "https://github.com/lcz-ok/polyforge-studio",
+    "defaultBranch": "main",
+    "version": "v1.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/polyforge-studio/releases/tag/v1.0.0",
+    "assets": [
+      {
+        "name": "PolyForge-1.0.0-android.apk",
+        "size": 3650001,
+        "url": "https://github.com/lcz-ok/polyforge-studio/releases/download/v1.0.0/PolyForge-1.0.0-android.apk"
+      },
+      {
+        "name": "PolyForge-1.0.0-win.zip",
+        "size": 153673055,
+        "url": "https://github.com/lcz-ok/polyforge-studio/releases/download/v1.0.0/PolyForge-1.0.0-win.zip"
+      },
+      {
+        "name": "PolyForge-1.0.0.AppImage",
+        "size": 125941122,
+        "url": "https://github.com/lcz-ok/polyforge-studio/releases/download/v1.0.0/PolyForge-1.0.0.AppImage"
+      }
+    ]
+  },
+  {
+    "name": "scientific-calculator",
+    "fullName": "lcz-ok/scientific-calculator",
+    "language": "JavaScript",
+    "topics": [],
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-12-16T05:11:48Z",
+    "url": "https://github.com/lcz-ok/scientific-calculator",
+    "defaultBranch": "main",
+    "version": "v6.0",
+    "releaseUrl": "https://github.com/lcz-ok/scientific-calculator/releases/tag/v6.0",
+    "assets": [
+      {
+        "name": "calculator-v6.0.apk",
+        "size": 3162389,
+        "url": "https://github.com/lcz-ok/scientific-calculator/releases/download/v6.0/calculator-v6.0.apk"
+      },
+      {
+        "name": "calculator-v6.0.exe",
+        "size": 99240016,
+        "url": "https://github.com/lcz-ok/scientific-calculator/releases/download/v6.0/calculator-v6.0.exe"
+      }
+    ]
+  },
+  {
+    "name": "Code",
+    "fullName": "lcz-ok/Code",
+    "language": "JavaScript",
+    "topics": [],
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-12-16T05:11:47Z",
+    "url": "https://github.com/lcz-ok/Code",
+    "defaultBranch": "main",
+    "version": "v11.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/Code/releases/tag/v11.0.0",
+    "assets": [
+      {
+        "name": "Code-Android.apk",
+        "size": 5345847,
+        "url": "https://github.com/lcz-ok/Code/releases/download/v11.0.0/Code-Android.apk"
+      },
+      {
+        "name": "Code-Windows-x64.zip",
+        "size": 115561674,
+        "url": "https://github.com/lcz-ok/Code/releases/download/v11.0.0/Code-Windows-x64.zip"
+      }
+    ]
+  },
+  {
+    "name": "Learn",
+    "fullName": "lcz-ok/Learn",
+    "language": "TypeScript",
+    "topics": [],
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-12-12T15:06:12Z",
+    "url": "https://github.com/lcz-ok/Learn",
+    "defaultBranch": "main",
+    "version": "v1.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/Learn/releases/tag/v1.0.0",
+    "assets": [
+      {
+        "name": "LinguaVerse-1.0.0-android.apk",
+        "size": 3370060,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/LinguaVerse-1.0.0-android.apk"
+      },
+      {
+        "name": "LinguaVerse-1.0.0-universal.dmg",
+        "size": 179600086,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/LinguaVerse-1.0.0-universal.dmg"
+      },
+      {
+        "name": "LinguaVerse-1.0.0.AppImage",
+        "size": 108027549,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/LinguaVerse-1.0.0.AppImage"
+      },
+      {
+        "name": "LinguaVerse.1.0.0.exe",
+        "size": 74304823,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/LinguaVerse.1.0.0.exe"
+      },
+      {
+        "name": "MathVerse-1.0.0-android.apk",
+        "size": 3368280,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/MathVerse-1.0.0-android.apk"
+      },
+      {
+        "name": "MathVerse-1.0.0-universal.dmg",
+        "size": 179589942,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/MathVerse-1.0.0-universal.dmg"
+      },
+      {
+        "name": "MathVerse-1.0.0.AppImage",
+        "size": 108027553,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/MathVerse-1.0.0.AppImage"
+      },
+      {
+        "name": "MathVerse.1.0.0.exe",
+        "size": 74306186,
+        "url": "https://github.com/lcz-ok/Learn/releases/download/v1.0.0/MathVerse.1.0.0.exe"
+      }
+    ]
+  },
+  {
+    "name": "planet",
+    "fullName": "lcz-ok/planet",
+    "language": "Kotlin",
+    "topics": [],
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-10-18T05:48:46Z",
+    "url": "https://github.com/lcz-ok/planet",
+    "defaultBranch": "main",
+    "version": "v1.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/planet/releases/tag/v1.0.0",
+    "assets": [
+      {
+        "name": "MathVerse-1.0.0.AppImage",
+        "size": 108027557,
+        "url": "https://github.com/lcz-ok/planet/releases/download/v1.0.0/MathVerse-1.0.0.AppImage"
+      },
+      {
+        "name": "MathVerse-v1.0.0.apk",
+        "size": 3355980,
+        "url": "https://github.com/lcz-ok/planet/releases/download/v1.0.0/MathVerse-v1.0.0.apk"
+      },
+      {
+        "name": "MathVerse.1.0.0.exe",
+        "size": 74306188,
+        "url": "https://github.com/lcz-ok/planet/releases/download/v1.0.0/MathVerse.1.0.0.exe"
+      }
+    ]
+  },
+  {
+    "name": "Android",
+    "fullName": "lcz-ok/Android",
+    "language": "Kotlin",
+    "topics": [],
+    "description": null,
+    "stars": 3,
+    "forks": 0,
+    "license": null,
+    "updatedAt": "2026-09-11T09:57:28Z",
+    "url": "https://github.com/lcz-ok/Android",
+    "defaultBranch": "main",
+    "version": "V1.0.0",
+    "releaseUrl": "https://github.com/lcz-ok/Android/releases/tag/V1.0.0",
+    "assets": [
+      {
+        "name": "SystemDebugger.apk",
+        "size": 16862678,
+        "url": "https://github.com/lcz-ok/Android/releases/download/V1.0.0/SystemDebugger.apk"
+      }
+    ]
+  }
+]

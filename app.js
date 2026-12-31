@@ -70,6 +70,29 @@
     return response.json();
   }
 
+  async function fetchStaticData() {
+    const response = await fetch("data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`data.json ${response.status}`);
+    const rows = await response.json();
+    return rows.map((row) => ({
+      id: row.fullName,
+      name: row.name,
+      fullName: row.fullName,
+      language: row.language,
+      topics: row.topics,
+      description: row.description,
+      stars: row.stars,
+      forks: row.forks,
+      license: row.license,
+      updatedAt: row.updatedAt,
+      url: row.url,
+      defaultBranch: row.defaultBranch,
+      version: row.version,
+      releaseUrl: row.releaseUrl,
+      assets: row.assets || []
+    }));
+  }
+
   async function fetchRepositories(username) {
     const excluded = new Set((config.excludedRepos || []).map((name) => name.toLowerCase()));
     const repositories = [];
@@ -379,27 +402,37 @@
     $("#egg-hint").addEventListener("click", () => showToast("连续按下 5 次空格，唤醒全屏代码雨；按 ESC 退出。"));
   }
 
+  function applyOverrides(projects) {
+    return projects.map((project) => {
+      const override = (config.projectOverrides || {})[project.name] || {};
+      return {
+        ...project,
+        subtitle: override.subtitle || `${project.language || "OPEN SOURCE"} / GITHUB PROJECT`,
+        description: override.description || project.description || "这个项目暂未填写简介，可进入详情查看 README 与仓库信息。",
+        longDescription: override.longDescription || project.description || "这个项目暂未填写独立介绍，以下详细说明来自仓库 README。",
+        features: override.features || [],
+        icon: override.icon || ""
+      };
+    });
+  }
+
   async function initialize() {
     bindGlobalActions();
     bindDialog();
     bindCodeRain();
     const username = String(config.githubUser || "").trim();
-    if (!username) {
-      $("#project-grid").innerHTML = '<div class="empty-state"><strong>尚未配置 GitHub 账号</strong>请在 config.js 中填写 githubUser。</div>';
-      return;
-    }
-    const profileUrl = `https://github.com/${encodeURIComponent(username)}`;
+    const profileUrl = username ? `https://github.com/${encodeURIComponent(username)}` : "#";
     $("#github-nav-link").href = profileUrl;
-    $("#project-grid").innerHTML = '<div class="empty-state"><strong>正在连接 GitHub</strong>同步公开仓库与最新 Release...</div>';
+    $("#project-grid").innerHTML = '<div class="empty-state"><strong>正在加载项目</strong>读取本地项目数据...</div>';
     try {
-      const repositories = await fetchRepositories(username);
-      state.projects = repositories.map(projectFromRepository);
+      const rows = await fetchStaticData();
+      state.projects = applyOverrides(rows);
       renderProjects();
       renderStats();
-      await hydrateReleases(state.projects);
+      renderDownloads();
     } catch (error) {
-      console.error("GitHub synchronization failed:", error);
-      $("#project-grid").innerHTML = `<div class="empty-state"><strong>暂时无法读取 GitHub 数据</strong>可能是访问频率限制或网络问题，请稍后刷新；也可直接前往 <a href="${profileUrl}" target="_blank" rel="noopener noreferrer">GitHub 主页</a> 查看全部项目。</div>`;
+      console.error("Project data load failed:", error);
+      $("#project-grid").innerHTML = `<div class="empty-state"><strong>暂时无法读取项目数据</strong>可能是网络问题，请稍后刷新；也可直接前往 <a href="${profileUrl}" target="_blank" rel="noopener noreferrer">GitHub 主页</a> 查看全部项目。</div>`;
       $("#download-list").innerHTML = '<div class="empty-state"><strong>下载列表暂不可用</strong>请稍后刷新页面重试。</div>';
     }
   }
