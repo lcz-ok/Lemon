@@ -43,8 +43,6 @@
     </a>
     <nav class="main-nav" aria-label="主导航">
       <a href="#projects">软件矩阵</a>
-      <a href="#downloads">下载中心</a>
-      <a id="github-nav-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
     </nav>
     <div class="chairman"><span class="status-dot"></span>董事长：刘宸至</div>
   </header>
@@ -57,7 +55,6 @@
         <p class="hero-description">从一行代码，到一件称手的工具。<br>探索柠檬集团构建的开放软件，让每一次点击都更有效率。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects"><span>探索软件</span><b>↘</b></a>
-          <a class="button button-ghost" href="#downloads">获取最新版 <span>↓</span></a>
         </div>
         <button class="egg-hint" id="egg-hint" type="button" aria-label="代码雨彩蛋提示">
           <span class="keycap">SPACE</span><span>× 5</span><i></i>唤醒隐藏协议
@@ -128,25 +125,11 @@
       <div class="section-end"><span>END OF INDEX</span><i></i><b id="project-index-count">00 PROJECTS</b></div>
     </section>
 
-    <section class="downloads-section" id="downloads" aria-labelledby="downloads-title">
-      <div class="section-shell">
-        <div class="section-heading download-heading">
-          <div>
-            <div class="eyebrow"><span>03</span> LATEST RELEASES</div>
-            <h2 id="downloads-title">最新版本<span>，直达未来。</span></h2>
-          </div>
-          <div class="proxy-status"><span class="status-dot"></span><div><strong>PROXY ACCELERATION</strong><small>代理下载已配置</small></div></div>
-        </div>
-        <div class="download-table-head" aria-hidden="true"><span>软件 / SOFTWARE</span><span>版本 / VERSION</span><span>平台 · 安装包 / PLATFORM · PACKAGE</span><span>操作 / ACTION</span></div>
-        <div class="download-list" id="download-list" aria-live="polite"></div>
-        <p class="download-note"><span>INFO</span> 下载链接优先通过第三方代理加速。如遇网络问题，可使用「GitHub 直连」；文件完整性以项目 Release 页面为准。</p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer section-shell">
     <div class="footer-brand"><strong>LEMON<span>®</span></strong><p>保持好奇，持续创造。<br>STAY CURIOUS. KEEP BUILDING.</p></div>
-    <div class="footer-links"><a href="#projects">软件矩阵</a><a href="#downloads">下载中心</a><a href="#top">返回顶部 ↑</a></div>
+    <div class="footer-links"><a href="#projects">软件矩阵</a><a href="#top">返回顶部 ↑</a></div>
     <div class="footer-meta"><span>© <b id="current-year">2026</b> 柠檬集团</span><span>董事长：刘宸至</span><small>MADE FOR THE NEXT GENERATION.</small></div>
   </footer>
 
@@ -163,7 +146,8 @@
         <aside class="dialog-meta" id="dialog-meta"></aside>
       </div>
       <section class="readme-section" id="readme-section"><h3>详细说明 / README</h3><div class="readme-content" id="readme-content"></div></section>
-      <div class="dialog-actions"><a class="button button-primary" id="dialog-release" href="#" target="_blank" rel="noopener noreferrer">获取最新版 <b>↗</b></a><a class="button button-ghost" id="dialog-repository" href="#" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span>↗</span></a></div>
+      <section class="dialog-downloads" id="dialog-downloads"><h3>下载 / DOWNLOADS</h3><div class="dialog-download-list" id="dialog-download-list"></div></section>
+      <div class="dialog-actions"><a class="button button-primary" id="dialog-release" href="#" target="_blank" rel="noopener noreferrer">查看完整发布页 <b>↗</b></a></div>
     </div>
   </dialog>
 

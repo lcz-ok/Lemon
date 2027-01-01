@@ -149,7 +149,6 @@
     });
     await Promise.all(workers);
     renderProjects();
-    renderDownloads();
   }
 
   function renderProjects() {
@@ -159,14 +158,13 @@
     } else {
       grid.innerHTML = state.projects.map((project, index) => {
         const topics = (project.topics || []).slice(0, 3);
-        const repoLink = safeExternalUrl(project.url);
         return `<article class="project-card">
           <div class="card-top"><div class="project-icon">${iconMarkup(project)}</div><span class="card-number">LMN—${String(index + 1).padStart(3, "0")}</span></div>
           <div class="card-title-row"><h3 title="${escapeHTML(project.name)}">${escapeHTML(project.name)}</h3><span class="version-badge">${escapeHTML(project.version)}</span></div>
           <p class="card-subtitle">${escapeHTML(project.subtitle)}</p>
           <p class="card-description">${escapeHTML(project.description)}</p>
           <div class="card-tags">${topics.length ? topics.map((topic) => `<span>#${escapeHTML(topic)}</span>`).join("") : "<span>#opensource</span>"}</div>
-          <div class="card-footer"><span class="card-language"><i></i>${escapeHTML(project.language)}${repoLink ? ` / <a href="${escapeHTML(repoLink)}" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>` : ""}</span><button class="details-button" type="button" data-project-id="${escapeHTML(project.id)}" aria-label="查看 ${escapeHTML(project.name)} 详情">查看详情 <span>↗</span></button></div>
+          <div class="card-footer"><span class="card-language"><i></i>${escapeHTML(project.language)}</span><button class="details-button" type="button" data-project-id="${escapeHTML(project.id)}" aria-label="查看 ${escapeHTML(project.name)} 详情">查看详情 <span>↗</span></button></div>
         </article>`;
       }).join("");
     }
@@ -174,7 +172,7 @@
   }
 
   function renderStats() {
-    const releaseCount = state.projects.filter((project) => project.release).length;
+    const releaseCount = state.projects.filter((project) => project.version && project.version !== "MAIN").length;
     const assetCount = state.projects.reduce((sum, project) => sum + (project.assets?.length || 0), 0);
     $("#repo-count").textContent = String(state.projects.length).padStart(2, "0");
     $("#release-count").textContent = String(releaseCount).padStart(2, "0");
@@ -200,25 +198,19 @@
     return { label: "其他文件", kind: "other" };
   }
 
-  function renderDownloads() {
-    const entries = state.projects.flatMap((project) => (project.assets || []).map((asset) => ({ project, asset })));
-    const list = $("#download-list");
-    if (!entries.length) {
-      list.innerHTML = '<div class="empty-state"><strong>暂无 Release 安装包</strong>公开仓库发布 Release 后，最新版下载链接会自动出现在这里。</div>';
+  function renderDialogDownloads(project) {
+    const target = $("#dialog-download-list");
+    if (!project.assets || !project.assets.length) {
+      target.innerHTML = '<div class="empty-state"><strong>暂无安装包</strong>该项目暂无 Release 安装包，可通过下方「查看完整发布页」浏览源码。</div>';
       return;
     }
-    list.innerHTML = entries.map(({ project, asset }, index) => {
-      const direct = safeExternalUrl(asset.url);
-      const proxy = proxyDownloadUrl(asset.url);
+    target.innerHTML = project.assets.map((asset) => {
       const platform = platformInfo(asset.name);
-      return `<div class="download-row">
-        <div class="download-project"><div class="project-icon">${iconMarkup(project)}</div><div><strong>${escapeHTML(project.name)}</strong><small>LMN / ${String(index + 1).padStart(3, "0")}</small></div></div>
-        <div class="download-version">${escapeHTML(project.version)}</div>
-        <div class="download-package"><span class="platform-chip" data-kind="${platform.kind}">${escapeHTML(platform.label)}</span><strong title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</strong><small>${formatBytes(asset.size)} / LATEST RELEASE</small></div>
-        <div class="download-actions">
-          <a class="download-button proxy" href="${escapeHTML(proxy)}" target="_blank" rel="noopener noreferrer">代理下载 ↓</a>
-          <a class="download-button direct" href="${escapeHTML(direct)}" target="_blank" rel="noopener noreferrer">GitHub 直连 ↗</a>
-        </div>
+      const proxy = proxyDownloadUrl(asset.url);
+      return `<div class="dialog-download-row">
+        <span class="platform-chip" data-kind="${platform.kind}">${escapeHTML(platform.label)}</span>
+        <div class="dialog-download-info"><strong title="${escapeHTML(asset.name)}">${escapeHTML(asset.name)}</strong><small>${formatBytes(asset.size)}</small></div>
+        <a class="download-button proxy" href="${escapeHTML(proxy)}" target="_blank" rel="noopener noreferrer">代理下载 ↓</a>
       </div>`;
     }).join("");
   }
@@ -267,7 +259,7 @@
     $("#dialog-features").innerHTML = (project.features || []).map((feature) => `<div>${escapeHTML(feature)}</div>`).join("");
     $("#dialog-meta").innerHTML = projectFacts(project).map(([label, value]) => `<div class="meta-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong></div>`).join("");
     $("#dialog-release").href = safeExternalUrl(project.releaseUrl) || safeExternalUrl(project.url) || "#";
-    $("#dialog-repository").href = safeExternalUrl(project.url) || "#";
+    renderDialogDownloads(project);
     $("#project-dialog").showModal();
     document.body.classList.add("modal-open");
     loadReadme(project);
@@ -420,20 +412,15 @@
     bindGlobalActions();
     bindDialog();
     bindCodeRain();
-    const username = String(config.githubUser || "").trim();
-    const profileUrl = username ? `https://github.com/${encodeURIComponent(username)}` : "#";
-    $("#github-nav-link").href = profileUrl;
     $("#project-grid").innerHTML = '<div class="empty-state"><strong>正在加载项目</strong>读取本地项目数据...</div>';
     try {
       const rows = await fetchStaticData();
       state.projects = applyOverrides(rows);
       renderProjects();
       renderStats();
-      renderDownloads();
     } catch (error) {
       console.error("Project data load failed:", error);
-      $("#project-grid").innerHTML = `<div class="empty-state"><strong>暂时无法读取项目数据</strong>可能是网络问题，请稍后刷新；也可直接前往 <a href="${profileUrl}" target="_blank" rel="noopener noreferrer">GitHub 主页</a> 查看全部项目。</div>`;
-      $("#download-list").innerHTML = '<div class="empty-state"><strong>下载列表暂不可用</strong>请稍后刷新页面重试。</div>';
+      $("#project-grid").innerHTML = '<div class="empty-state"><strong>暂时无法读取项目数据</strong>可能是网络问题，请稍后刷新页面。</div>';
     }
   }
 
